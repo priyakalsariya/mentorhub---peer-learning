@@ -1,0 +1,92 @@
+{% extends "header_footer.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Learning Resources | MentorHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      height: 100%;
+      background-image: url("{% static 'IMAGES/bg1.jpg' %}");
+      background-size: cover;
+      background-position: center;
+    }
+    .wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+    .main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 2rem; }
+    .container {
+      background-color: #fff;
+      padding: 2rem 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      max-width: 900px;
+      width: 100%;
+    }
+    h2 {
+      color: #00b2ff;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .resource-card {
+      background-color: #f9f9f9;
+      padding: 1.2rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .resource-card h4 {
+      color: #00b2ff;
+      margin-bottom: 0.5rem;
+    }
+    .resource-card p {
+      color: #555;
+      margin-bottom: 0.6rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      background-color: #00b2ff;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background-color: #0096d1;
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <main class="main">
+    <div class="container">
+      <h2>📘 Learning Resources</h2>
+
+      {% if materials %}
+        {% for mat in materials %}
+          <div class="resource-card">
+            <h4>{{ mat.title }}</h4>
+            {% if mat.description %}
+              <p>{{ mat.description }}</p>
+            {% endif %}
+            <p><strong>Uploaded by:</strong>{{ mat.mentor.username }}</p>
+            <p><strong>Uploaded:</strong> {{ mat.uploaded_at|date:"M d, Y" }}</p>
+            {% if mat.file %}
+              <a href="{% url 'material_detail' mat.id %}" class="btn">View / Download</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No learning resources have been uploaded yet.</p>
+      {% endif %}
+    </div>
+  </main>
+</div>
+  <a href="{% url 'mentee_dashboard' %}" class="btn">← Back to Dashboard</a>
+</body>
+</html>
+{% endblock %}

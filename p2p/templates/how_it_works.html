@@ -1,0 +1,66 @@
+{% extends "header_footer.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | MentorHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      height: 100%;
+      background-image: url("{% static 'IMAGES/bg1.jpg' %}");
+    }
+</style>
+</head>
+<body>
+<section class="how-it-works" style="padding: 60px 0; background-color: #f8fdfc;">
+  <div style="max-width: 1100px; margin: auto; text-align: center;">
+    <h2 style="font-size: 2.5rem; font-weight: bold; color: #00b2ff;">How It Works</h2>
+    <p style="margin: 15px 0 40px; font-size: 1.1rem; color: #666;">
+      Get started with MentorHub in just three easy steps.
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+
+      <!-- Step 1 -->
+      <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 6px 15px rgba(0,0,0,0.08);">
+        <img src="{% static 'IMAGES/signup.jpeg' %}" alt="Sign Up" style="height: 120px; margin-bottom: 20px;">
+        <h3 style="font-size: 1.5rem; color: #00b2ff;">1. Sign Up</h3>
+        <p style="color: #555; margin-top: 10px;">
+          Create your free account and set up your profile as a mentor or learner.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 6px 15px rgba(0,0,0,0.08);">
+        <img src="{% static 'images/browse.png' %}" alt="Browse" style="height: 120px; margin-bottom: 20px;">
+        <h3 style="font-size: 1.5rem; color: #00b2ff;">2. Browse & Connect</h3>
+        <p style="color: #555; margin-top: 10px;">
+          Search for mentors or courses and connect with the right people.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 6px 15px rgba(0,0,0,0.08);">
+        <img src="{% static 'images/learn1.jpeg' %}" alt="Learn" style="height: 120px; margin-bottom: 20px;">
+        <h3 style="font-size: 1.5rem; color: #00b2ff;">3. Learn & Grow</h3>
+        <p style="color: #555; margin-top: 10px;">
+          Start your sessions, share knowledge, and grow together with the community.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+</body>
+</html>
+{% endblock %}

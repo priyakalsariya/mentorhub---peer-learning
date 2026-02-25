@@ -1,0 +1,67 @@
+{% extends "header_footer.html" %}
+{% load static %}
+{% block content %}
+<style>
+body {
+  background-image: url("{% static 'IMAGES/bg1.jpg' %}");
+  background-size: cover;
+  background-position: center;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+  color: #00b2ff;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.session-box {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+.session-box strong {
+  color: #333;
+}
+
+.btn-back {
+  display: inline-block;
+  background-color: #00b2ff;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+.btn-back:hover { background-color: #0096d1; }
+</style>
+
+<div class="container">
+  <a href="{% url 'mentee_dashboard' %}" class="btn-back">← Back to Dashboard</a>
+  <h2>📅 Upcoming Sessions</h2>
+
+  {% if upcoming_sessions %}
+    {% for session in upcoming_sessions %}
+      <div class="session-box">
+        👨‍🏫 <strong>Mentor:</strong> {{ session.mentor.user.username }}<br>
+        📅 <strong>Requested On:</strong> {{ session.created_at|date:"M d, Y H:i" }}<br>
+        ⚡ <strong>Status:</strong> {{ session.status|title }}
+      </div>
+    {% endfor %}
+  {% else %}
+    <p style="text-align:center;">No upcoming sessions yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

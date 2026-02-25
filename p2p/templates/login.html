@@ -1,0 +1,185 @@
+{% extends "header_footer.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | MentorHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+     * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      height: 100%;
+      background-image:  url("{% static 'IMAGES/bg1.jpg' %}");
+    }
+
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+
+
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .login-container {
+      background-color: #fff;
+      padding: 2rem 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: row;
+      gap: 3rem;
+      max-width: 450px;
+      text-align: left;
+      width: 100%;
+    }
+
+    .login-form {
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .login-form h2 {
+      color: #00b2ff;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 0.7rem;
+      background-color: #00b2ff;
+      color: white;
+      border: none;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    .login-btn:hover {
+      background-color: #0096d1;
+    }
+
+    .login-links {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .login-links a {
+      text-decoration: none;
+      color: #00b2ff;
+      margin-right: 1rem;
+      text-align: center;
+    }
+
+    .info-box {
+      font-size: 0.9rem;
+      color: #333;
+      max-width: 300px;
+    }
+
+    .info-box h4 {
+      color: #00b2ff;
+      margin-bottom: 0.8rem;
+    }
+
+    .info-box h5 {
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    .info-box ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 0.5rem;
+    }
+
+    .info-box ul li {
+      margin: 0.4rem 0;
+    }
+
+   
+
+    @media (max-width: 768px) {
+      .login-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .info-box {
+        text-align: center;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+ 
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="login-container">
+      <!-- Login Form -->
+      <div class="login-form">
+        <h2>Login to MentorHub</h2>
+        <form method="POST" action="{% url 'login' %}">
+          {% csrf_token %} 
+          <div class="form-group">
+           <input type="text" id="username" name="username"placeholder="Username" required>
+          </div>
+          <div class="form-group">
+            <input type="password" id="password" name="password" placeholder="Password" required>
+          </div>
+          <button type="submit" class="login-btn">Login</button>
+        </form>
+        <div class="login-links">
+          <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+{% endblock %}

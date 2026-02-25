@@ -1,0 +1,79 @@
+{% extends "header_footer.html" %}
+{% load static %}
+{% block title %}Set Availability | Peer Learning{% endblock %}
+
+{% block content %}
+<style>
+body {
+  background-image: url("{% static 'IMAGES/bg1.jpg' %}");
+  background-size: cover;
+  background-position: center;
+}
+
+.container {
+  max-width: 700px;
+  margin: 50px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+  color: #0a2540;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+form {
+  margin-bottom: 30px;
+}
+
+button {
+  background: #00b2ff;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #0077aa;
+}
+
+.availability-list {
+  margin-top: 20px;
+}
+
+.availability-item {
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #e0e0e0;
+}
+</style>
+
+<div class="container">
+  <h2>Set Your Availability</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add Availability</button>
+  </form>
+
+  <div class="availability-list">
+    <h3>Your Current Availabilities</h3>
+    {% for slot in availabilities %}
+      <div class="availability-item">
+        <strong>{{ slot.day_of_week }}</strong> → {{ slot.start_time }} - {{ slot.end_time }}
+      </div>
+    {% empty %}
+      <p>No availability added yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "header_footer.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ material.title }} | MentorHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      height: 100%;
+      background-image: url("{% static 'IMAGES/bg1.jpg' %}");
+      background-size: cover;
+      background-position: center;
+    }
+    .wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+    .main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 2rem; }
+    .container {
+      background-color: #fff;
+      padding: 2rem 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      max-width: 700px;
+      width: 100%;
+    }
+    h2 {
+      color: #00b2ff;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    p {
+      color: #444;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      background-color: #00b2ff;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      margin-top: 1rem;
+    }
+    .btn:hover { background-color: #0096d1; }
+    .meta-info {
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <main class="main">
+    <div class="container">
+      <h2>{{ material.title }}</h2>
+
+      <div class="meta-info">
+        <p><strong>Uploaded by:</strong> 
+          {% if material.mentor.user.username %}
+            {{ material.mentor.user.username }}
+          {% else %}
+            {{ material.mentor.username }}
+          {% endif %}
+        </p>
+        <p><strong>Uploaded on:</strong> {{ material.uploaded_at|date:"M d, Y H:i" }}</p>
+      </div>
+
+      {% if material.description %}
+        <p><strong>Description:</strong></p>
+        <p>{{ material.description }}</p>
+      {% endif %}
+
+      {% if material.file %}
+        <a href="{{ material.file.url }}" target="_blank" class="btn">Open File</a>
+        <a href="{{ material.file.url }}" download class="btn" style="background-color:#28a745;">Download</a>
+      {% else %}
+        <p><em>No file available for this resource.</em></p>
+      {% endif %}
+
+      <div style="margin-top:2rem; text-align:center;">
+        <a href="{% url 'view_materials' %}" class="btn" style="background-color:#6c757d;">← Back to Resources</a>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
+{% endblock %}

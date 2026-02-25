@@ -1,0 +1,95 @@
+{% extends "header_footer.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+  body {
+    background-image: url("{% static 'IMAGES/bg1.jpg' %}");
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #00b2ff;
+    margin-bottom: 30px;
+  }
+
+  .mentor-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    transition: 0.3s;
+  }
+
+  .mentor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+  }
+
+  .mentor-card h3 {
+    margin-bottom: 10px;
+    color: #333;
+  }
+
+  .mentor-card p {
+    color: #666;
+    font-size: 0.95rem;
+    margin: 5px 0;
+  }
+
+  .btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    border-radius: 8px;
+    background: #00b2ff;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    background: #008ecc;
+  }
+    
+</style>
+
+<div class="container">
+
+<h2>Browse Mentors</h2>
+
+{% for mentor in mentors %}
+  <div class="mentor-card" style="border:1px solid #ddd;padding:12px;margin:12px 0;border-radius:8px;">
+    <h3>{{ mentor.user.get_full_name|default:mentor.user.username }}</h3>
+    <p><strong>Experience:</strong> {{ mentor.experience|default:"Not specified" }}</p>
+    <p><strong>Bio:</strong> {{ mentor.bio|default:"No bio available" }}</p>
+    <p><strong>Skills:</strong> {{ mentor.skills|default:"Not specified" }}</p>
+
+    <p><strong>Availability:</strong>
+      {% if mentor.availabilities.all %}
+        <ul>
+          {% for a in mentor.availabilities.all %}
+            <li>{{ a.day_of_week }}: {{ a.start_time }} - {{ a.end_time }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        Not specified
+      {% endif %}
+    </p>
+
+   <a href="{% url 'confirm_request' mentor.id %}" class="btn">Request Session</a>
+  </div>
+{% empty %}
+  <p>No mentors found.</p>
+{% endfor %}
+<a href="{% url 'mentee_dashboard' %}" class="btn">← Back to Dashboard</a>
+
+{% endblock %}

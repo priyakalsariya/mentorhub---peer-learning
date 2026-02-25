@@ -1,0 +1,99 @@
+{% extends "header_footer.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+     body{
+      height: 100%;
+      background-image: url("{% static 'IMAGES/bg1.jpg' %}");
+    }
+  .about-section {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.7;
+  }
+
+  .about-section h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #00b2ff;
+  }
+
+  .about-section p {
+    font-size: 1.1rem;
+    color: #444;
+    margin-bottom: 15px;
+    text-align: justify;
+  }
+
+  .about-team {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .team-card {
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    background: #f9f9f9;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .team-card img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+  }
+
+  .team-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: #222;
+  }
+
+  .team-card p {
+    font-size: 0.95rem;
+    color: #666;
+  }
+</style>
+
+<div class="about-section">
+  <h1>About Us</h1>
+  <p>
+    Welcome to <strong>MentorHub</strong> – a peer-to-peer learning platform that connects mentors and learners worldwide. 
+    We believe that learning is most effective when knowledge is shared directly between people, making education more 
+    interactive, engaging, and practical.
+  </p>
+  <p>
+    Our mission is to empower individuals by providing them with access to mentors who can guide, support, and inspire. 
+    Whether you are looking to learn a new skill, improve professionally, or share your expertise with others, 
+    MentorHub provides the tools to make it happen.
+  </p>
+  <p>
+    Together, we are building a global community where knowledge knows no boundaries.
+  </p>
+
+  <h2 style="margin-top:40px; text-align:center; color:#00b2ff;">Meet Our Team</h2>
+  <div class="about-team">
+    <div class="team-card">
+      <h3>Priya Kalsariya</h3>
+      
+    </div>
+    <div class="team-card">
+      <h3>Aanshi Busa</h3>
+      
+    </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "header_footer.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body{
+      height: 100%;
+      background-image: url("{% static 'IMAGES/bg1.jpg' %}");
+    }
+
+  .role-container {
+    max-width: 700px;
+    margin: 60px auto;
+    text-align: center;
+    padding: 20px;
+    background: #f5fcff;
+  }
+  .role-container h2 {
+    color: #00b2ff;
+    margin-bottom: 30px;
+  }
+  .role-options {
+    display: flex;
+    justify-content: center;
+    
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .role-card {
+    background:  #e1ebecff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    width: 250px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+  }
+  .role-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    background: #e0ebecff;
+  }
+  .role-card img {
+    width: 80px;
+    margin-bottom: 15px;
+  }
+  .role-card h3 {
+    margin-bottom: 10px;
+    color: #333;
+  }
+  .role-card p {
+    font-size: 0.9rem;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+       <div class="role-container">
+  <h2>Select Your Role</h2>
+  <div class="role-options">
+    
+    <!-- Mentor -->
+    <form method="POST" action="/role_selection/">
+      {% csrf_token %}
+      <input type="hidden" name="role" value="mentor">
+      <div class="role-card" onclick="this.parentElement.submit()">
+        <img src={% static "IMAGES/mentor.jpeg" %} alt="Mentor">
+        <h3>Mentor</h3>
+        <p>Guide and share your knowledge with learners.</p>
+      </div>
+    </form>
+
+    <!-- Mentee -->
+    <form method="POST" action="/role_selection/">
+      {% csrf_token %}
+      <input type="hidden" name="role" value="mentee">
+      <div class="role-card" onclick="this.parentElement.submit()">
+        <img src={% static "IMAGES/mentee1.jpeg" %} alt="Mentee">
+        <h3>Mentee</h3>
+        <p>Learn from experienced mentors to grow your skills.</p>
+      </div>
+    </form>
+
+  </div>
+</div>
+</body>
+</html>
+{% endblock %}

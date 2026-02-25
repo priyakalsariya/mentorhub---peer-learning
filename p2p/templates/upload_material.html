@@ -1,0 +1,90 @@
+{% extends "header_footer.html" %}
+{% load static %}
+{% block title %}Upload Material | Peer Learning{% endblock %}
+
+{% block content %}
+<style>
+body {
+  background-image: url("{% static 'IMAGES/bg1.jpg' %}");
+  background-size: cover;
+  background-position: center;
+  font-family: Arial, sans-serif;
+}
+
+.upload-container {
+  max-width: 600px;
+  margin: 50px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+}
+
+.upload-container h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #0a2540;
+  text-align: center;
+}
+
+.upload-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  margin-top: 15px;
+  color: #333;
+}
+
+.upload-form input[type="text"],
+.upload-form textarea,
+.upload-form input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+.upload-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.upload-form button {
+  display: block;
+  width: 100%;
+  background: #00cc88;
+  color: white;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.upload-form button:hover {
+  background: #009966;
+}
+</style>
+
+<div class="upload-container">
+  <h1>📤 Upload Material</h1>
+
+  <form method="POST" enctype="multipart/form-data" class="upload-form">
+    {% csrf_token %}
+
+    <label for="title">Material Title</label>
+    <input type="text" name="title" id="title" placeholder="Enter material title" required>
+
+    <label for="description">Description</label>
+    <textarea name="description" id="description" placeholder="Write a short description..."></textarea>
+
+    <label for="file">Upload File</label>
+    <input type="file" name="file" id="file" required>
+
+    <button type="submit">Upload</button>
+  </form>
+</div>
+{% endblock %}

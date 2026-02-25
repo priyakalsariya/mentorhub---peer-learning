@@ -1,0 +1,257 @@
+{% extends "header_footer.html" %}
+{% load static %}
+{% block title %}Mentor Dashboard | Peer Learning{% endblock %}
+
+{% block content %}
+<style>
+body {
+  background-image: url("{% static 'IMAGES/bg1.jpg' %}");
+  background-size: cover;
+  background-position: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Page Container */
+.dashboard-container {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(90deg, #e6f7ff 0%, #f0fdf4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px;
+  border-radius: 15px;
+  margin-bottom: 40px;
+}
+
+.hero-text {
+  max-width: 55%;
+}
+
+.hero-text h1 {
+  font-size: 38px;
+  color: #0a2540;
+  margin-bottom: 15px;
+}
+
+.hero-text p {
+  font-size: 17px;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+/* Buttons row */
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-buttons a {
+  padding: 10px 20px;
+  font-size: 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn-blue { background: #00aaff; color: white; }
+.btn-blue:hover { background: #0077aa; }
+.btn-green { background: #00cc88; color: white; }
+.btn-green:hover { background: #009966; }
+.btn-orange { background: #ff9800; color: white; }
+.btn-orange:hover { background: #e68900; }
+
+/* Stats */
+.stats {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  flex: 1 1 calc(25% - 20px);
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover { transform: translateY(-5px); }
+.stat-card h3 { font-size: 28px; color: #00aaff; }
+.stat-card p { color: #555; }
+
+/* Section Styling */
+.section {
+  margin-top: 50px;
+}
+.section h2 {
+  color: #0a2540;
+  margin-bottom: 15px;
+}
+.box {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* Buttons inside requests */
+.box form {
+  display: inline-block;
+  margin-top: 10px;
+}
+.box button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+.box button[name="action"][value="approve"] { background: #28a745; }
+.box button[name="action"][value="approve"]:hover { background: #218838; }
+.box button[name="action"][value="reject"] { background: #dc3545; }
+.box button[name="action"][value="reject"]:hover { background: #b02a37; }
+
+/* Material Section */
+.material-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.material-info {
+  font-size: 16px;
+  color: #333;
+}
+.material-actions {
+  display: flex;
+  gap: 10px;
+}
+.material-actions .btn {
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+.material-actions .open-btn { background-color: #00b2ff; }
+.material-actions .open-btn:hover { background-color: #0096cc; }
+.material-actions .delete-btn { background-color: #dc3545; }
+.material-actions .delete-btn:hover { background-color: #b02a37; }
+
+</style>
+
+<div class="dashboard-container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Welcome, {{ profile.user.first_name|default:profile.user.username }} 👋</h1>
+      <p>Guide your mentees, manage your sessions, and share valuable resources with the learning community.</p>
+      <div class="hero-buttons">
+        <a href="{% url 'set_availability' %}" class="btn-blue">Set Availability</a>
+        <a href="{% url 'upload_material' %}" class="btn-green">Upload Materials</a>
+        <a href="{% url 'edit_profile' %}" class="btn-orange">Edit My Profile</a>
+      </div>
+    </div>
+    <div>
+      <img src="{% static 'IMAGES/mentor_pic1.jpeg' %}" alt="Mentor Dashboard"
+           style="max-width: 350px; border-radius: 12px;">
+    </div>
+  </div>
+
+  <!-- QUICK STATS -->
+  <div class="stats">
+    <div class="stat-card">
+      <h3>{{ pending_requests.count }}</h3>
+      <p>Pending Requests</p>
+    </div>
+    <div class="stat-card">
+      <h3>{{ upcoming_sessions.count }}</h3>
+      <p>Upcoming Sessions</p>
+    </div>
+    <div class="stat-card">
+      <h3>{{ total_mentees }}</h3>
+      <p>Total Mentees</p>
+    </div>
+    <div class="stat-card">
+      <h3>{{ resources_uploaded }}</h3>
+      <p>Resources Uploaded</p>
+    </div>
+  </div>
+
+  <!-- PENDING REQUESTS -->
+  <div class="section">
+    <h2>📥 Pending Session Requests</h2>
+    {% if pending_requests %}
+      {% for req in pending_requests %}
+        <div class="box">
+          👤 <b>{{ req.mentee.user.username }}</b><br>
+          🕒 Requested On: {{ req.created_at|date:"M d, Y H:i" }}<br>
+          <form method="post" action="{% url 'update_request_status' req.id 'approve' %}">
+            {% csrf_token %}
+            <button type="submit" name="action" value="approve">Approve</button>
+          </form>
+          <form method="post" action="{% url 'update_request_status' req.id 'reject' %}">
+            {% csrf_token %}
+            <button type="submit" name="action" value="reject">Reject</button>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="box">No pending session requests.</div>
+    {% endif %}
+  </div>
+
+  <!-- UPCOMING SESSIONS -->
+  <div class="section">
+    <h2>📅 Upcoming Sessions</h2>
+    {% if upcoming_sessions %}
+      {% for session in upcoming_sessions %}
+        <div class="box">
+          👤 <b>{{ session.mentee.user.username }}</b><br>
+          📌 Status: {{ session.status|title }}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="box">No upcoming sessions scheduled.</div>
+    {% endif %}
+  </div>
+
+  <!-- RECENT MATERIALS -->
+  <div class="section">
+    <h2>📚 Recent Materials Uploaded</h2>
+    {% if recent_materials %}
+      {% for mat in recent_materials %}
+        <div class="box material-box">
+          <div class="material-info">
+            📄 <b>{{ mat.title }}</b> — Uploaded {{ mat.uploaded_at|timesince }} ago
+          </div>
+          <div class="material-actions">
+            <a href="{{ mat.file.url }}" target="_blank" class="btn open-btn">Open</a>
+            <a href="{% url 'delete_material' mat.id %}" 
+               onclick="return confirm('Are you sure you want to delete this resource?');" 
+               class="btn delete-btn">Delete</a>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="box">No materials uploaded yet.</div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

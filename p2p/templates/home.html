@@ -1,0 +1,142 @@
+{% extends "header_footer.html" %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome to SkillSync</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #cbf2f5ff, #ffffff);
+      color: #222;
+      line-height: 1.6;
+    }
+
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4rem 2rem;
+    }
+
+    .hero-text {
+      flex: 1;
+      max-width: 550px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+      color: #111;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-top: 1rem;
+    }
+
+    .hero-buttons {
+      margin-top: 1.5rem;
+    }
+
+    .hero-buttons a {
+      display: inline-block;
+      margin-right: 1rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s ease;
+    }
+
+    .btn-blue {
+      background-color: #00b2ff;
+      color: #fff;
+    }
+
+    .btn-blue:hover {
+      background-color: #0096d1;
+    }
+
+    .btn-green {
+      background-color: #00e6ac;
+      color: #fff;
+    }
+
+    .btn-green:hover {
+      background-color: #00c999;
+    }
+
+    .hero-image {
+      flex: 1;
+      text-align: center;
+      margin-top: 2rem;
+     
+    }
+
+    .hero-image img {
+      height:400px;
+      width:600px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+   
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        padding: 2rem;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero-text {
+        text-align: center;
+      }
+
+      .hero-buttons {
+        text-align: center;
+      }
+
+      .hero-buttons a {
+        margin: 0.5rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Peer-to-Peer Learning Platform</h1>
+      <p>Peer-to-peer learning activities are transforming the education sector effortlessly. Learn, mentor, and grow with MentorHub — your community-powered learning hub.</p>
+    
+    </div>
+    <div class="hero-image">
+      <img src="{% static "Images/p2p.jpeg" %}" alt="Peer Learning">
+     
+    </div>
+  </section>
+
+
+</body>
+</html>
+{% endblock content %}

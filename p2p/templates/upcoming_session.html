@@ -1,0 +1,136 @@
+{% comment %} {% extends "header_footer.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+  body {
+    background-image: url("{% static 'IMAGES/bg1.jpg' %}");
+    font-family: 'Poppins', sans-serif;
+    background-size: cover;
+  }
+
+  .sessions-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+
+  .sessions-section {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  }
+
+  .sessions-section h2 {
+    color: #00b2ff;
+    margin-bottom: 20px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+  }
+
+  th {
+    background-color: #00b2ff;
+    color: white;
+  }
+
+  tr:hover {
+    background-color: #f9f9f9;
+  }
+
+  .status {
+    font-weight: bold;
+    text-transform: capitalize;
+  }
+
+  .status.upcoming { color: green; }
+  .status.completed { color: gray; }
+  .status.cancelled { color: red; }
+</style>
+
+<div class="sessions-container">
+
+  <div class="sessions-section">
+    {% comment %} <h2>📅 Upcoming Sessions</h2>
+    {% if upcoming %}
+    <table>
+      <tr>
+        <th>Topic</th>
+        <th>Mentor</th>
+        <th>Date & Time</th>
+        <th>Status</th>
+      </tr>
+      {% for s in upcoming %}
+      <tr>
+        <td>{{ s.topic }}</td>
+        <td>{{ s.user.get_full_name|default:s.user.username }}</td>
+        <td>{{ s.date|date:"d M Y, H:i A" }}</td>
+        <td class="status upcoming">{{ s.status }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+      <p>No upcoming sessions found.</p>
+    {% endif %}
+  </div>
+
+  <div class="sessions-section">
+    <h2>🕓 Past Sessions</h2>
+    {% if past %}
+    <table>
+      <tr>
+        <th>Topic</th>
+        <th>Mentor</th>
+        <th>Date & Time</th>
+        <th>Status</th>
+      </tr>
+      {% for s in past %}
+      <tr>
+        <td>{{ s.topic }}</td>
+        <td>{{ s.mentor.first_name|default:s.mentor.username }}</td>
+        <td>{{ s.scheduled_date|date:"d M Y, H:i A" }}</td>
+        <td class="status completed">{{ s.status }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+      <p>No past sessions available.</p>
+    {% endif %} {% endcomment %}
+{% comment %}   
+   <h2>My Approved Sessions</h2>
+{% if approved_sessions %}
+  <ul>
+    {% for s in approved_sessions %}
+      <li>With {{ s.mentor.user.get_full_name|default:s.mentor.user.username }} — {{ s.requested_date }} {{ s.requested_time }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No approved sessions yet.</p>
+{% endif %}
+
+<h2>My Pending Requests</h2>
+{% if pending_requests %}
+  <ul>
+    {% for p in pending_requests %}
+      <li>To {{ p.mentor.user.get_full_name|default:p.mentor.user.username }} — {{ p.subject }} ({{ p.created_at }})</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No pending requests.</p>
+{% endif %} {% endcomment %}
+  
+  </div>
+
+</div>
+
+{% endblock %} {% endcomment %}
